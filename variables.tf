@@ -17,6 +17,9 @@ Optional:
         - export_from_time (optional)
         - export_to_time (optional)
         - export_view_type (optional)
+    - timeouts (block):
+        - create (optional)
+        - delete (optional)
 EOT
 
   type = map(object({
@@ -34,6 +37,10 @@ EOT
       export_from_time = optional(string)
       export_to_time   = optional(string)
       export_view_type = optional(string)
+    }))
+    timeouts = optional(object({
+      create = optional(string)
+      delete = optional(string)
     }))
   }))
   validation {

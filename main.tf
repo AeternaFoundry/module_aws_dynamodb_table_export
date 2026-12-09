@@ -20,5 +20,13 @@ resource "aws_dynamodb_table_export" "dynamodb_table_exports" {
       export_view_type = incremental_export_specification.value.export_view_type
     }
   }
+
+  dynamic "timeouts" {
+    for_each = each.value.timeouts != null ? [each.value.timeouts] : []
+    content {
+      create = timeouts.value.create
+      delete = timeouts.value.delete
+    }
+  }
 }
 
